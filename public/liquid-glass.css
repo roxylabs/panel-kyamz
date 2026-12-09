@@ -128,3 +128,26 @@ body{background-color:#070b14;background-image:radial-gradient(ellipse at 8% 5%,
   #editor.editor-fullscreen{width:calc(100vw - 10px);height:calc(100dvh - 10px)}
 }
 @media(prefers-reduced-motion:reduce){.btn,.nav,.server-card,.file-row{transition:none}}
+
+/* Editor usability + accessible, quiet interaction states */
+#editor .CodeMirror{height:100%!important;min-height:0;flex:1 1 auto}
+#editor .CodeMirror-scroll{min-height:0!important}
+#editor .CodeMirror-sizer{min-height:100%!important}
+#editor .CodeMirror-lines{padding-bottom:34px}
+#editor.editor-fallback textarea{display:block!important;width:100%;height:100%;min-height:0;flex:1 1 auto;padding:18px;border:0;outline:0;resize:none;font:13px/1.7 'DM Mono',monospace;white-space:pre;overflow:auto}
+#editor .editor-head > div{display:flex;align-items:center;gap:7px}
+#editor .editor-head > div .btn{white-space:nowrap}
+button,a,input,select,textarea,.btn{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),.btn:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+button:focus-visible,a:focus-visible,.btn:focus-visible{outline:2px solid rgba(145,174,255,.55);outline-offset:2px}
+.upload-progress{margin:0 0 13px;padding:15px 16px;border:1px solid rgba(154,181,255,.2);border-radius:14px;background:linear-gradient(135deg,rgba(31,44,72,.76),rgba(13,21,37,.78));box-shadow:0 12px 34px #0003;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.upload-progress-top,.upload-progress-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.upload-progress-top b{display:block;font-size:12px;overflow-wrap:anywhere}
+.upload-progress-top small,.upload-progress-bottom{color:#93a1bd;font-size:10px}
+.upload-progress-top small{display:block;margin-top:4px}
+.upload-progress-top strong{font:600 17px 'DM Mono',monospace;color:#c9d7ff}
+.upload-track{height:7px;margin:13px 0 10px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.upload-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#829fff,#62dcd0);box-shadow:0 0 18px rgba(105,190,255,.4);transition:width .12s linear}
+.upload-progress-bottom button{border:1px solid rgba(255,255,255,.13);border-radius:8px;background:rgba(255,255,255,.06);color:#e7edff;padding:6px 11px;font-size:10px}
+.upload-progress-bottom button:active{transform:scale(.97)}
+@media(max-width:700px){.upload-progress{padding:13px}.upload-progress-top strong{font-size:15px}}
