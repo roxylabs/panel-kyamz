@@ -20,7 +20,6 @@
   backdrop.type='button';
   backdrop.className='editor-backdrop hidden';
   backdrop.setAttribute('aria-label','Tutup editor');
-  backdrop.addEventListener('click',closeEditor);
   shell.parentNode.insertBefore(backdrop,shell);
 
   const badge=document.createElement('span');
@@ -42,6 +41,7 @@
 
   let editor=null;
   const closeEditor=()=>{shell.classList.add('hidden');backdrop.classList.add('hidden');shell.classList.remove('editor-fullscreen');fullButton.textContent='⛶ Fullscreen'};
+  backdrop.addEventListener('click',closeEditor);
   function setBadge(name){const mode=modeFor(name);badge.textContent=typeof mode==='object'?'JSON':String(mode).replace('text/plain','PLAIN').toUpperCase();}
 
   if(window.CodeMirror){
