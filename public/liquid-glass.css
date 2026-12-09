@@ -130,7 +130,7 @@ body{background-color:#070b14;background-image:radial-gradient(ellipse at 8% 5%,
 @media(prefers-reduced-motion:reduce){.btn,.nav,.server-card,.file-row{transition:none}}
 
 /* Editor usability + accessible, quiet interaction states */
-#editor .CodeMirror{height:100%!important;min-height:0;flex:1 1 auto}
+#editor .CodeMirror{height:auto!important;min-height:0;flex:1 1 auto}
 #editor .CodeMirror-scroll{min-height:0!important}
 #editor .CodeMirror-sizer{min-height:100%!important}
 #editor .CodeMirror-lines{padding-bottom:34px}
