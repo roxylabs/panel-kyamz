@@ -105,5 +105,5 @@
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!shell.classList.contains('hidden')){e.preventDefault();save();}
     if(e.key==='Escape'&&!shell.classList.contains('hidden'))closeEditor();
   });
-  window.KyamzCodeEditor={refresh:()=>editor&&editor.refresh(),getValue:()=>editor?editor.getValue():area.value,close:closeEditor};
+  window.KyamzCodeEditor={refresh:()=>{if(editor){editor.refresh();setTimeout(()=>editor.refresh(),80)}},getValue:()=>editor?editor.getValue():area.value,setValue:value=>{area.value=String(value??'');if(editor){editor.setValue(area.value);editor.refresh()}},close:closeEditor};
 })();
