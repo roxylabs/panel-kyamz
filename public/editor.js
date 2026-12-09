@@ -17,7 +17,7 @@
   const observer=new MutationObserver(()=>{
     if(!shell.classList.contains('hidden')){
       const title=document.getElementById('editorName');
-      editor.setOption('mode',modeFor(title?title.textContent:''));editor.refresh();
+      editor.setOption('mode',modeFor(title?title.textContent:''));editor.setValue(area.value||'');editor.refresh();
       setTimeout(()=>editor.focus(),60);
     }
   });
