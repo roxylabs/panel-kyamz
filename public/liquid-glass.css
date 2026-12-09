@@ -1,0 +1,130 @@
+/* KYAMZ Liquid Glass UI — layered translucent surfaces, restrained highlights */
+:root{
+  --bg:#070a12;--panel:rgba(18,24,39,.68);--panel2:rgba(25,33,52,.62);
+  --border:rgba(180,198,255,.15);--text:#f3f6ff;--muted:#929db6;
+  --glass-shadow:0 24px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);
+  --glass-line:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.025) 45%,rgba(132,160,255,.09));
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(79,105,190,.22),transparent 38%),
+    radial-gradient(ellipse at 92% 18%,rgba(29,157,176,.13),transparent 34%),
+    linear-gradient(145deg,#070a12,#0a1020 55%,#080c16);
+  background-attachment:fixed;
+}
+.sidebar{background:rgba(8,13,25,.78);border-color:var(--border);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%)}
+.topbar{background:rgba(8,13,25,.66);border-color:var(--border);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.login-card,.resource-card,.stat,.server-card,.console-box,.control-box,.metric,.chart-card,.settings-card,.file-table,.file-movebar,.modal-card,.user-chip,.notice{
+  background:var(--panel);border:1px solid var(--border);box-shadow:var(--glass-shadow);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);position:relative;overflow:hidden
+}
+.login-card::before,.resource-card::before,.stat::before,.server-card::before,.console-box::before,.metric::before,.chart-card::before,.settings-card::before,.modal-card::before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--glass-line);pointer-events:none
+}
+.login-wrap{background:radial-gradient(ellipse at 50% 0%,rgba(82,108,190,.25),transparent 52%),transparent}
+.brand-mark{background:linear-gradient(145deg,rgba(129,153,224,.28),rgba(23,31,52,.45));border-color:rgba(196,210,255,.2);box-shadow:inset 0 1px 0 #ffffff24,0 8px 28px #0004}
+.btn{border-color:rgba(181,198,255,.18);background:rgba(255,255,255,.055);backdrop-filter:blur(12px)}
+.btn.primary{background:linear-gradient(135deg,#edf2ff,#bfcdf7);border-color:#dce5ff;color:#111a31;box-shadow:0 8px 24px rgba(124,153,245,.18)}
+.btn.ghost{background:rgba(255,255,255,.035)}
+.btn.green{background:linear-gradient(135deg,#0a9c79,#08765f);border-color:#24bd9a}
+.btn.orange{background:linear-gradient(135deg,#d8872c,#a95a12);border-color:#e39a4b}
+.btn.red{background:linear-gradient(135deg,#9b3145,#671c31);border-color:#b34b60}
+.nav.active,.tabs button.active,.runtime-toggle button.active{background:linear-gradient(135deg,rgba(151,173,255,.2),rgba(111,145,210,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.09);color:#f4f6ff}
+.nav:hover,.server-card:hover{border-color:rgba(176,197,255,.28)}
+.server-card{background:linear-gradient(145deg,rgba(25,34,55,.78),rgba(14,20,34,.7))}
+.startup-code,.console-box pre,.command-line,.editor textarea,.settings-block,.danger-zone,.searchbox,.login-card input,form input,form select{
+  background:rgba(5,9,18,.72);border-color:rgba(175,192,245,.14);color:#e6edff
+}
+.console-box pre{color:#c8d7f7}
+.status.running{background:rgba(11,130,101,.15);border-color:rgba(44,205,163,.3)}
+.status{border-color:rgba(190,204,255,.16)}
+.detail-tabs{border-color:var(--border)}
+.detail-tabs button.active{border-color:#b6c8ff;color:#f4f6ff}
+.meter{background:rgba(255,255,255,.1)}
+.meter span{background:linear-gradient(90deg,#6f91ff,#4ed4d1);box-shadow:0 0 16px rgba(87,169,255,.35)}
+.modal{background:rgba(3,6,14,.68);backdrop-filter:blur(14px) saturate(140%)}
+#toast{border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 50px #0008}
+input:focus,select:focus,textarea:focus{border-color:rgba(147,178,255,.65)!important;box-shadow:0 0 0 3px rgba(111,145,255,.12)}
+/* Centered editor overlay: it floats above the file list instead of extending the page. */
+#editor.editor{
+  position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(1120px,calc(100vw - 36px));height:min(820px,calc(100dvh - 40px));
+  margin:0;padding:0;display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid rgba(186,205,255,.24);border-radius:20px;
+  background:linear-gradient(145deg,rgba(22,31,52,.96),rgba(10,16,29,.96));
+  box-shadow:0 35px 120px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(34px) saturate(170%);-webkit-backdrop-filter:blur(34px) saturate(170%)
+}
+#editor.editor::before{content:"";position:fixed;z-index:-1;inset:-100vh -100vw;background:rgba(2,5,13,.72);backdrop-filter:blur(9px);pointer-events:none}
+.editor-head{flex:none;min-height:62px;padding:12px 18px;background:rgba(255,255,255,.045);border-bottom:1px solid var(--border);gap:12px}
+.editor-head b{font:600 12px 'DM Mono',monospace;color:#e4ebff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editor-head b::before{content:"●";color:#69d6c0;margin-right:10px;font-size:9px}
+.editor-head div{flex:none}
+#editor .CodeMirror{height:auto;flex:1;min-height:0;background:rgba(5,9,18,.88);color:#e6edff;font:13px/1.72 'DM Mono',monospace}
+#editor .CodeMirror-gutters{background:rgba(11,17,31,.96);border-right:1px solid rgba(174,194,255,.12)}
+#editor .CodeMirror-linenumber{color:#687795}
+#editor .CodeMirror-cursor{border-left:2px solid #d9e4ff}
+#editor .CodeMirror-selected{background:rgba(107,139,235,.25)!important}
+#editor .CodeMirror-focused .CodeMirror-selected{background:rgba(107,139,235,.3)!important}
+#editor .CodeMirror-activeline-background{background:rgba(140,164,232,.055)}
+#editor textarea{display:none}
+@media(max-width:700px){
+  #editor.editor{width:calc(100vw - 16px);height:calc(100dvh - 20px);border-radius:15px}
+  .editor-head{padding:10px;min-height:56px}
+  .editor-head .btn{padding:9px 11px;font-size:10px}
+  #editor .CodeMirror{font-size:11px;line-height:1.65}
+}
+@media(prefers-reduced-transparency:reduce){
+  .sidebar,.topbar,.login-card,.resource-card,.stat,.server-card,.console-box,.control-box,.metric,.chart-card,.settings-card,.file-table,.file-movebar,.modal-card,#editor.editor{backdrop-filter:none;-webkit-backdrop-filter:none;background:#101827}
+}
+
+
+/* Refined Liquid Glass / Pterodactyl-lite surfaces */
+:root{--glass-accent:#9db8ff;--glass-cyan:#75e2df;--glass-border:rgba(190,207,255,.17)}
+body{background-color:#070b14;background-image:radial-gradient(ellipse at 8% 5%,rgba(91,116,210,.22),transparent 34%),radial-gradient(ellipse at 92% 22%,rgba(52,190,190,.13),transparent 30%),linear-gradient(145deg,#070a12 0%,#0b1020 52%,#080d18 100%)}
+.sidebar{box-shadow:12px 0 44px rgba(0,0,0,.16)}
+.side-brand{position:relative}
+.nav{border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.nav:hover{background:rgba(255,255,255,.055);border-color:var(--glass-border);transform:translateX(2px)}
+.nav.active{border-color:rgba(158,184,255,.2);background:linear-gradient(115deg,rgba(139,166,255,.2),rgba(83,118,173,.07));box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 24px rgba(34,60,125,.12)}
+.topbar{box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.page-head h1,.detail-name h1{letter-spacing:-1.4px}
+.resource-card,.stat,.server-card,.console-box,.control-box,.metric,.chart-card,.settings-card,.file-table,.file-movebar,.notice,.login-card,.user-chip{border-radius:15px;transition:border-color .2s,box-shadow .2s}
+.resource-card:hover,.stat:hover,.metric:hover{border-color:rgba(177,198,255,.25)}
+.server-card{background:linear-gradient(145deg,rgba(29,39,63,.68),rgba(12,18,31,.74));}
+.server-card:hover{box-shadow:0 18px 45px rgba(0,0,0,.24),0 0 0 1px rgba(150,178,255,.08)}
+.btn{border-radius:10px;transition:transform .18s,filter .18s,box-shadow .18s}
+.btn.primary{background:linear-gradient(135deg,#f2f5ff,#bdccf8);box-shadow:0 7px 22px rgba(125,154,245,.16)}
+.btn.primary:hover{box-shadow:0 10px 28px rgba(125,154,245,.25)}
+.file-row{transition:background .16s}
+.file-row:hover{background:rgba(150,174,240,.055)}
+.file-name{text-align:left;background:transparent!important}
+.editor-backdrop{position:fixed;inset:0;z-index:59;border:0;padding:0;background:rgba(2,5,13,.72);backdrop-filter:blur(13px) saturate(130%);-webkit-backdrop-filter:blur(13px) saturate(130%);cursor:default}
+#editor.editor{z-index:60;display:flex;flex-direction:column}
+#editor .editor-head{display:flex;align-items:center;gap:10px;min-height:66px}
+#editor .editor-head > b{min-width:0;flex:1}
+.editor-language{flex:none;border:1px solid rgba(126,162,255,.24);border-radius:999px;padding:6px 10px;background:rgba(119,151,235,.11);color:#b9ccff;font:10px 'DM Mono',monospace;letter-spacing:.8px}
+.editor-tool{padding:8px 10px;font-size:10px}
+.editor-tool.is-active{background:rgba(120,153,245,.18);border-color:rgba(151,178,255,.35);color:#eaf0ff}
+#editor .CodeMirror{width:100%;flex:1;min-height:0;padding:12px 0 18px;font-size:13px;line-height:1.75}
+#editor .CodeMirror-scroll{min-height:100%}
+#editor .CodeMirror-gutters{border-right:1px solid rgba(174,194,255,.12)}
+#editor .CodeMirror-linenumber{padding:0 12px 0 8px}
+#editor .CodeMirror-matchingbracket{color:#fff!important;background:rgba(94,206,190,.18);outline:1px solid rgba(94,206,190,.3)}
+.editor-statusbar{flex:none;min-height:34px;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(180,198,255,.13);background:rgba(9,15,28,.88);color:#8998b7;font:10px 'DM Mono',monospace}
+.editor-status-left,.editor-status-right{display:flex;align-items:center;gap:14px}
+.editor-status-left i{width:6px;height:6px;border-radius:50%;background:#62d9b4;box-shadow:0 0 10px #62d9b477}
+.editor-status-right span{white-space:nowrap}
+#editor.editor-fullscreen{width:calc(100vw - 24px);height:calc(100dvh - 24px);max-width:none;border-radius:14px}
+#editor.editor-fullscreen .CodeMirror{font-size:14px}
+#editor.editor-fallback textarea{display:block!important;flex:1;min-height:0;height:auto;resize:none}
+@media(max-width:700px){
+  #editor .editor-head{gap:6px;flex-wrap:wrap;padding:9px}
+  #editor .editor-head > b{flex-basis:100%;order:-1}
+  .editor-language{margin-right:auto}
+  .editor-tool{padding:8px;font-size:9px}
+  .editor-statusbar{padding:7px 9px;font-size:9px}
+  .editor-status-right{gap:8px}
+  #editor .CodeMirror{font-size:11px;line-height:1.7}
+  #editor.editor-fullscreen{width:calc(100vw - 10px);height:calc(100dvh - 10px)}
+}
+@media(prefers-reduced-motion:reduce){.btn,.nav,.server-card,.file-row{transition:none}}
