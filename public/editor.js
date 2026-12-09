@@ -18,7 +18,7 @@
   const header=shell.querySelector('.editor-head');
   const backdrop=document.createElement('button');
   backdrop.type='button';
-  backdrop.className='editor-backdrop';
+  backdrop.className='editor-backdrop hidden';
   backdrop.setAttribute('aria-label','Tutup editor');
   backdrop.addEventListener('click',closeEditor);
   shell.parentNode.insertBefore(backdrop,shell);
